@@ -1,4 +1,5 @@
 """Browser smoke checks for the static Ravensbrew portfolio."""
+import os
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
@@ -12,7 +13,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}"
 try:
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = playwright.chromium.launch(channel=os.environ.get("RAVENSBREW_BROWSER_CHANNEL") or None)
         for viewport in [{"width": 1280, "height": 800}, {"width": 390, "height": 844}]:
             page = browser.new_page(viewport=viewport)
             # Verify local behavior independently of external maps, fonts and CDNs.
