@@ -51,6 +51,16 @@ js/             Interactive behavior
 images/         Local visual assets
 ```
 
+## Browser smoke tests
+
+The browser workflow checks all four local pages, roast filtering, and contact validation in desktop and mobile viewports. External services are blocked during this smoke test; it does not verify Bootstrap CDN features or the map.
+
+```sh
+python -m pip install playwright==1.51.0
+python -m playwright install chromium
+python tests/browser_smoke.py
+```
+
 ## Manual checks
 
 - Filter the product grid by Light, Medium and Dark; All restores all six products.
