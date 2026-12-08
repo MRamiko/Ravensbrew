@@ -1,46 +1,64 @@
 # Ravensbrew Coffee Roastery
-A fully responsive 4-page website for a small-batch coffee roastery, built as a final project to demonstrate HTML5, CSS3, SCSS, and Bootstrap.
-## Description
-Ravensbrew is a fictional direct-trade coffee roastery. The site includes a homepage with a hero section, roast-profile breakdown, product highlights, benefits, and testimonials; an About page with company story, timeline, values, and team; a Products page with a filterable product grid and FAQ accordion; and a Contact page with contact details, a map embed, and a contact form.
-## Technologies Used
-- HTML5 (semantic structure)
-- CSS3
-- SCSS (variables, nesting, mixins, `@include`, partials)
-- Bootstrap 5 (grid system, navbar, cards, accordion, forms)
-- Custom media queries for additional responsive behavior
-- Git & GitHub for version control
-## Project Structure
-```
-final-project/
-├── index.html
-├── about.html
-├── services.html
-├── contact.html
-├── css/
-│   └── main.css        (compiled from SCSS)
-├── scss/
-│   ├── _variables.scss
-│   ├── _mixins.scss
-│   ├── _global.scss
-│   ├── _header.scss
-│   ├── _footer.scss
-│   ├── _home.scss
-│   ├── _about.scss
-│   ├── _services.scss
-│   ├── _contact.scss
-│   ├── _responsive.scss
-│   └── main.scss
-├── images/
-└── README.md
-```
-## Compiling SCSS
-```
-npm install -g sass
-sass scss/main.scss css/main.css --style expanded
-```
-## Links
-- GitHub Repository: https://github.com/MRamiko/Ravensbrew
-- Live Site: https://mramiko.github.io/Ravensbrew/
-## Author
-Amiran Oniani
 
+A responsive, four-page website for a fictional specialty coffee roastery, created as a frontend development final project.
+
+## Overview
+
+Ravensbrew demonstrates semantic HTML, reusable SCSS architecture, Bootstrap components and small JavaScript interactions in a cohesive brand concept.
+
+| Page | Features |
+| --- | --- |
+| [Home](index.html) | Hero, roast profiles, product highlights and testimonials |
+| [About](about.html) | Brand story, timeline, values and team |
+| [Products](services.html) | Roast-level filtering, six products and FAQ accordion |
+| [Contact](contact.html) | Contact layout, map and locally validated demonstration form |
+
+This is a static portfolio project, not a commercial store. No orders or contact messages are processed.
+
+## Stack
+
+HTML5 · CSS3 · SCSS · Bootstrap 5 · Vanilla JavaScript
+
+SCSS is organized into variables, mixins, shared styles and page-specific partials. JavaScript is separated into small scripts for product filtering and form validation.
+
+## Run locally
+
+```sh
+git clone https://github.com/MRamiko/Ravensbrew.git
+cd Ravensbrew
+python -m http.server 8000
+```
+
+Open http://localhost:8000 in a browser. The compiled CSS is included, so no build is needed to view the site. Bootstrap is loaded from a CDN and requires internet access.
+
+To rebuild styles with Dart Sass:
+
+```sh
+npm install
+npm run build:css
+```
+
+## Project layout
+
+```
+index.html      Home
+about.html      About
+services.html   Products and FAQ
+contact.html    Contact demo
+scss/           Source styles and reusable partials
+css/            Compiled stylesheet
+js/             Interactive behavior
+images/         Local visual assets
+```
+
+## Manual checks
+
+- Filter the product grid by Light, Medium and Dark; All restores all six products.
+- Navigate filter buttons with the keyboard and inspect the selected state.
+- Submit an empty or invalid contact form; browser validation should prevent submission.
+- Submit valid demo input; a notice should confirm that no data was sent.
+- Inspect all four pages at mobile and desktop viewport sizes.
+
+## Author
+
+Amiran Oniani · [GitHub](https://github.com/MRamiko) · [LinkedIn](https://www.linkedin.com/in/amiran-oniani/)

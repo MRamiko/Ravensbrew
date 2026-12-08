@@ -1,0 +1,13 @@
+{
+  "name": "ravensbrew",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive coffee roastery frontend portfolio",
+  "scripts": {
+    "build:css": "sass scss/main.scss css/main.css --style expanded --no-source-map",
+    "watch:css": "sass --watch scss/main.scss:css/main.css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.89.2"
+  }
+}
